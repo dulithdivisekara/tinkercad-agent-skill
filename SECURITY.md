@@ -13,4 +13,4 @@
 
 ## Reporting Issues
 
-If you find a security issue or unsafe electrical guidance in this skill, please open a GitHub issue or contact `dulithmdivisekara@gmail.com`.
+If you find a security issue or unsafe electrical guidance in this skill, please open a GitHub issue or contact `contact@dulith.me`.
