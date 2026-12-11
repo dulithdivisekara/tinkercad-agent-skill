@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener noreferrer">
+    <img src="assets/tinkercad-logo.png" width="260" alt="Autodesk Tinkercad Logo" />
+  </a>
+</p>
+
 <h1 align="center">tinkercad-agent-skill</h1>
 
 <p align="center">
@@ -12,15 +18,33 @@
 </p>
 
 <p align="center">
+  <a href="#quick-start--copy-paste-prompt">Quick Start</a> &bull;
   <a href="#overview">Overview</a> &bull;
   <a href="#browser-ui--endpoint-map">UI Map</a> &bull;
   <a href="#sample-output">Sample Output</a> &bull;
-  <a href="#quick-start">Quick Start</a> &bull;
   <a href="#showcase-project">Showcase</a> &bull;
   <a href="#repository-structure">Structure</a> &bull;
   <a href="#contributing">Contributing</a> &bull;
   <a href="#license">License</a>
 </p>
+
+## Quick Start & Copy-Paste Prompt
+
+### 1. Install the Skill (Terminal)
+```bash
+git clone https://github.com/dulithdivisekara/tinkercad-agent-skill.git && cd tinkercad-agent-skill && chmod +x install.sh && ./install.sh
+```
+
+For Claude Code or project-local `.agents` directories:
+```bash
+./install.sh --target ~/.claude/skills --copy
+./install.sh --target /path/to/your-project/.agents/skills
+```
+
+### 2. Copy & Paste This Prompt into Your AI Agent
+```text
+Using the tinkercad-circuits skill, design and build an Arduino Uno circuit in Tinkercad Circuits (https://www.tinkercad.com/circuits) for [DESCRIBE YOUR CIRCUIT]. First compile-verify the .ino sketch locally with arduino-cli (omitting #include <Arduino.h>), then open Tinkercad in the browser, place components using the non-overlapping 3-zone breadboard layout with color-coded orthogonal wires, run systematic simulation tests with the Serial Monitor open, and capture clean screenshots of both the circuit overview and each test case.
+```
 
 ## Overview
 
@@ -53,41 +77,20 @@ Below is a real circuit designed, wired, simulated, and captured end-to-end by a
 
 ## Showcase Project
 
-An entire end-to-end Arduino Uno project—including verified firmware, pinout documentation, 3-zone Tinkercad wiring, and 6 live simulation test screenshots—was built using this skill:
+An entire end-to-end Arduino Uno project, including verified firmware, pinout documentation, 3-zone Tinkercad wiring, and 6 live simulation test screenshots, was built using this skill:
 
 - **Sample Repository:** [dulithdivisekara/smart-env-monitor-arduino](https://github.com/dulithdivisekara/smart-env-monitor-arduino)
-
-## Quick Start
-
-### Install into Your AI Agent
-```bash
-git clone https://github.com/dulithdivisekara/tinkercad-agent-skill.git
-cd tinkercad-agent-skill
-chmod +x install.sh
-
-# Antigravity (~/.gemini/config/skills)
-./install.sh
-
-# Claude Code (~/.claude/skills, copy mode)
-./install.sh --target ~/.claude/skills --copy
-
-# Project-local .agents directory
-./install.sh --target /path/to/your-project/.agents/skills
-```
-
-### Trigger in Your Agent
-Once installed, ask your agent to build or simulate an Arduino circuit in Tinkercad Circuits (for example: *"Design and simulate an Arduino Uno temperature-controlled fan and LDR lighting circuit in Tinkercad Circuits using the tinkercad-circuits skill"*).
 
 ## Repository Structure
 
 ```text
 .
-├── assets/                                     # Sample architecture, layout, and simulation PNGs
+├── assets/                                     # Tinkercad logo and sample circuit PNGs
 ├── CODE_OF_CONDUCT.md                          # Community behavior standards
 ├── CONTRIBUTING.md                             # Skill contribution guidelines
 ├── install.sh                                  # Cross-agent skill installer (symlink or copy)
 ├── LICENSE                                     # MIT License
-├── README.md                                   # Documentation and quick start
+├── README.md                                   # Documentation and copy-paste prompt
 ├── SECURITY.md                                 # Auth, CAPTCHA, and hardware safety policy
 └── skills/
     └── tinkercad-circuits/
@@ -104,4 +107,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). Maintained by **Dulith Divisekara** (`contact@dulith.me`).
